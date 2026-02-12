@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="ITTE.png">
+    <title>ITTE Mantimin</title>
+    <style>
+        body {
+             margin: 0;
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+             background: radial-gradient(circle at top, #0b2a3f, #020a12);
+             color: #f0f5f4;
+        }
+    
+
+            /* Navbar */
+     .navbar {
+             background: #081c2e;
+             padding: 0 20px;
+            
+             display: flex;
+             align-items: center;
+             
+             
+        }
+
+            /* Menu horizontal */
+       .menu {
+             list-style: none;
+             display: flex;
+            margin-left: auto;
+             padding: 0;
+        }
+
+            /* Menu item */
+  .menu > li {
+             position: relative;
+        }
+
+            /* Button menu */
+.menu button {
+             background: none;
+             border: none;
+             color: #00ffe0;
+             padding: 16px 20px;
+             cursor: pointer;
+             font-size: 14px;
+        }
+
+.menu button:hover 
+             {
+             background: #00ffe0;
+             color: #000;
+        }
+
+            /* Dropdown */
+.dropdown-menu 
+             {
+             display: none;
+             position: absolute;
+             top: 100%;
+             left: 0;
+             background: #081c2e;
+             min-width: 180px;
+          /* border: 1px solid #00ffe0; */
+             z-index: 10;
+        }
+
+            /* Dropdown item */
+.dropdown-menu li a 
+             {
+             display: block;
+             padding: 10px 14px;
+             color: #bff;
+             text-decoration: none;
+             font-size: 13px;    
+        }
+
+.dropdown-menu li a:hover 
+             {
+             background: #00ffe0;
+             color: #000;
+        }
+
+            /* Aktif */
+.dropdown.active .dropdown-menu 
+             {
+             display: block;
+        }
+            /* ===== HERO SECTION ===== */
+       .hero {
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             padding: 80px;
+        }
+
+ 
+ .network-bg {
+             position: fixed;
+             inset: 0;
+             z-index: -1;
+             overflow: hidden;
+        }
+
+            /* Node */
+       .node {
+             position: absolute;
+             width: 6px;
+             height: 6px;
+             background: #00ffe0;
+             border-radius: 50%;
+             animation: blink 2s infinite;
+        }
+
+            /* Posisi node */
+         .n1 { top: 20%; left: 15%; }
+         .n2 { top: 40%; left: 70%; }
+         .n3 { top: 65%; left: 30%; }
+         .n4 { top: 30%; left: 50%; }
+         .n5 { top: 75%; left: 80%; }
+
+            /* Garis */
+       .line {
+             position: absolute;
+             height: 1px;
+             background: linear-gradient(to right, transparent, #00ffe0, transparent);
+             animation: moveLine 4s linear infinite;
+        }
+
+         .l1 {
+             width: 300px;
+             top: 20%;
+             left: -300px;
+        }
+
+         .l2 {
+             width: 400px;
+             top: 50%;
+             left: -400px;
+             animation-delay: 1.5s;
+        }
+
+         .l3 {
+             width: 350px;
+             top: 75%;
+             left: -350px;
+             animation-delay: 3s;
+        }
+@keyframes moveLine {
+             to {
+                 left: 100%;
+             }
+        }
+
+@keyframes blink {
+             0%, 100% { opacity: 0.3; }
+             50% { opacity: 1; }
+        }
+      .logout{
+             background:red;
+             color:white;
+             border:none;
+             padding:8px 15px;
+             border-radius:5px;
+             cursor:pointer;
+        }
+   .google-g {
+             font-size: 100px;
+             font-weight: 800;
+             background: linear-gradient(90deg,#4285F4,#DB4437,#F4B400,#0F9D58);
+             background-size: 300% 300%;
+             -webkit-background-clip: text;
+             -webkit-text-fill-color: transparent;
+             animation: slideBG 3s ease infinite;
+             text-align: center;
+         }
+
+@keyframes slideBG {
+             0% { background-position: 0% 50%; }
+             50% { background-position: 100% 50%; }
+             100% { background-position: 0% 50%; }
+        }
+
+
+          /* ISI */
+   .content {
+             display: none;
+             padding: 20px;
+        }
+
+ .content.active {
+             display: block;
+        }
+
+     .header {
+             width: 100%;
+             height: 60px;
+             background: #081c2e;
+             display: flex;
+             align-items: center;
+             padding-left: 20px;
+        }
+
+      .logo {
+             height: 70px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu -->
+    <nav class="navbar">
+        <li class="header">
+                  <img src="MCM.png" class="logo">
+                  <img src="Bbp.png" class="logo">
+            </li>
+        <ul class="menu">   
+             <li class="dropdown">
+                <button onclick="location.href='it_support.html'">Home</button>  
+            </li>
+            <li class="dropdown">
+                <button>Documen SMKP ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">SOP</a></li>
+                    <li><a href="cctv.html">CCTV</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <button>Kegiatan ITTE ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">P5M</a></li>
+                    <li><a href="#">Safety Talk</a></li>
+                    <li><a href="#">Installasi Jaringan</a></li>
+                    <li><a href="#">Installasi Radio</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+              <button class="logout" onclick="logout()">Logout</button>
+            </li>
+            
+        </ul>
+    </nav>
+    <!-- Submenu Home -->
+    <div id="home" class="content active">
+         <div class="google-g">ITTE MCM</div>
+         <h2 class="h2">Welcome to the jungle</h2>
+         <style>
+         .h2 {
+            text-align: center;
+         }
+         </style>
+
+         <p class="p">Departemen ITTE bertugas memastikan sistem IT, radio, dan komunikasi berjalan andal, efisien, dan aman di seluruh area operasional. Fokus utama kami mencakup pengelolaan infrastruktur, pemeliharaan rutin, penanganan gangguan, pengelolaan aset dan proyek, serta penerapan standar keselamatan kerja.
+        ITTE juga memastikan ketersediaan layanan komunikasi yang mendukung kelancaran operasional, khususnya di Site Mantimin. </p>
+         <style>
+          .p {
+            text-align: center;
+            width: 75%;
+            height: 30%;
+            position:relative ;
+            left: 13%;
+         }
+        </style>
+
+       <div class="network-bg">
+
+             <!-- Nodes -->
+        <span class="node n1"></span>
+        <span class="node n2"></span>
+        <span class="node n3"></span>
+        <span class="node n4"></span>
+        <span class="node n5"></span>
+
+            <!-- Data lines -->
+        <span class="line l1"></span>
+        <span class="line l2"></span>
+        <span class="line l3"></span>
+
+       </div>
+    </div>
+
+
+    <!-- SCRIPT -->
+    <!-- <script src="auth.js"></script> -->
+    <script>
+
+       
+        if (sessionStorage.getItem("login") !== "true") {
+        alert("Silakan login terlebih dahulu!");
+        window.location.href = "login.html";
+        }
+        
+        function logout() {
+        sessionStorage.removeItem("login");
+        window.location.href = "login.html";
+        }
+
+        document.querySelectorAll('.dropdown button').forEach(button => {
+        button.addEventListener('click', function () {
+        const dropdown = this.parentElement;
+
+                         // Tutup dropdown lain
+                document.querySelectorAll('.dropdown').forEach(item => {
+                if (item !== dropdown) {
+                item.classList.remove('active');
+                }
+            });
+
+                dropdown.classList.toggle('active');
+            });
+        });
+
+            // Tutup jika klik di luar menu
+        document.addEventListener('click', function (e) {
+         if (!e.target.closest('.dropdown')) {
+            document.querySelectorAll('.dropdown').forEach(item => {
+                item.classList.remove('active');
+                });
+            }
+        });
+ </script>
+</body>
+</html>

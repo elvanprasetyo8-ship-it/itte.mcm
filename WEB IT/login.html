@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Secure Login</title>
+
+<style>
+canvas {
+        display: block;
+    }
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    height:100vh;
+    background: radial-gradient(circle at top, #0f2027, #000);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+
+/* LOGIN BOX */
+.login-box{
+    position:relative;
+    width:380px;
+    padding:40px;
+    background:rgba(0,0,0,.85);
+    border:1px solid #00ffff55;
+    border-radius:12px;
+    box-shadow:0 0 25px #00ffff33;
+    z-index:1;
+}
+
+/* TITLE */
+.login-box h2{
+    color:#00ffff;
+    text-align:center;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+/* INPUT */
+.login-box {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    padding: 30px;
+    background: rgba(10, 20, 40, 0.85);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 234, 255, 0.5);
+    color: #fff;
+    text-align: center;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px 40px 12px 15px;
+    background:#000;
+    border:1px solid #00ffff55;
+    outline:none;
+    color:#00ffff;
+    border-radius:6px;
+}
+
+.input-box input::placeholder{
+    color:#00ffff88;
+}
+
+.input-box span{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#00ffff;
+    font-size:18px;
+}
+
+/* BUTTON */
+.login-btn{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(90deg,#00ffff,#0088ff);
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+    box-shadow:0 0 20px #00ffff;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:12px;
+    color:#00ffff88;
+}
+</style>
+</head>
+
+<body>
+<canvas id="network"></canvas>
+<div class="login-box">
+    <h2>LOGIN TO ITTE SITE MCM</h2>
+
+    <div class="input-box">
+        <input type="text" id="username" placeholder="Username">
+        <!-- <span>👤</span> -->
+    </div>
+
+    <div class="input-box">
+        <input type="password" id="password" placeholder="Password">
+        <!-- <span>🔒</span> -->
+    </div>
+
+    <button class="login-btn" onclick="login()">LOGIN</button>
+
+    <div class="footer">
+        IT Security System © 2026
+    </div>
+</div>
+<script src="auth.js"></script>
+</body>
+</html>

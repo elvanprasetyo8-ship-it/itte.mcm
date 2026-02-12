@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="shortcut icon" href="cctv.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCTV</title>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js"></script>
+</head>
+<style>
+     body {
+             margin: 0;
+             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+             background: radial-gradient(circle at top, #0b2a3f, #020a12);
+             color: #f0f5f4;
+        }
+    
+
+            /* Navbar */
+     .navbar {
+             background: #081c2e;
+             padding: 0 20px;
+            
+             display: flex;
+             align-items: center;
+             
+             
+        }
+
+            /* Menu horizontal */
+       .menu {
+             list-style: none;
+             display: flex;
+            margin-left: auto;
+             padding: 0;
+        }
+
+            /* Menu item */
+  .menu > li {
+             position: relative;
+        }
+
+            /* Button menu */
+.menu button {
+             background: none;
+             border: none;
+             color: #00ffe0;
+             padding: 16px 20px;
+             cursor: pointer;
+             font-size: 14px;
+        }
+
+.menu button:hover 
+             {
+             background: #00ffe0;
+             color: #000;
+        }
+
+            /* Dropdown */
+.dropdown-menu 
+             {
+             display: none;
+             position: absolute;
+             top: 100%;
+             left: 0;
+             background: #081c2e;
+             min-width: 180px;
+          /* border: 1px solid #00ffe0; */
+             z-index: 10;
+        }
+
+            /* Dropdown item */
+.dropdown-menu li a 
+             {
+             display: block;
+             padding: 10px 14px;
+             color: #bff;
+             text-decoration: none;
+             font-size: 13px;    
+        }
+
+.dropdown-menu li a:hover 
+             {
+             background: #00ffe0;
+             color: #000;
+        }
+
+            /* Aktif */
+.dropdown.active .dropdown-menu 
+             {
+             display: block;
+        }
+            /* ===== HERO SECTION ===== */
+       .hero {
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             padding: 80px;
+        }
+          .header {
+             width: 100%;
+             height: 60px;
+             background: #081c2e;
+             display: flex;
+             align-items: center;
+             padding-left: 20px;
+        }
+
+      .logo {
+             height: 70px;
+        }
+</style>
+<body>
+     <!-- Menu -->
+    <nav class="navbar">
+        <li class="header">
+                  <img src="MCM.png" class="logo">
+                  <img src="Bbp.png" class="logo">
+            </li>
+        <ul class="menu">   
+             <li class="dropdown">
+                <button onclick="location.href='it_support.html'">Home</button>  
+            </li>
+            <li class="dropdown">
+                <button>Documen SMKP ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">SOP</a></li>
+                    <li><a href="cctv.html">CCTV</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <button>Kegiatan ITTE ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="#">P5M</a></li>
+                    <li><a href="#">Safety Talk</a></li>
+                    <li><a href="#">Installasi Jaringan</a></li>
+                    <li><a href="#">Installasi Radio</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+              <button class="logout" onclick="logout()">Logout</button>
+            </li>
+            
+        </ul>
+    </nav>
+<h1>📹 CCTV MONITORING – 30 CAMERA</h1>
+
+<div class="grid">
+  <!-- CAM 1 - 30 -->
+  <video data-src="http://10.10.89.190/doc/page/preview.asp"></video>
+  <video data-src="http://SERVER:8889/cam02/index.m3u8"></video>
+  <video data-src="http://SERVER:8889/cam03/index.m3u8"></video>
+  <video data-src="http://SERVER:8889/cam04/index.m3u8"></video>
+  <!-- ulangi sampai cam30 -->
+</div>
+
+</body>
+<script>
+     if (sessionStorage.getItem("login") !== "true") {
+        alert("Silakan login terlebih dahulu!");
+        window.location.href = "login.html";
+        }
+        
+        function logout() {
+        sessionStorage.removeItem("login");
+        window.location.href = "login.html";
+        }
+        document.querySelectorAll("video").forEach(video => {
+  const src = video.dataset.src;
+  if (Hls.isSupported()) {
+    const hls = new Hls({ lowLatencyMode: true });
+    hls.loadSource(src);
+    hls.attachMedia(video);
+  } else {
+    video.src = src;
+  }
+  video.autoplay = true;
+  video.muted = true;
+});
+</script>
+</html>

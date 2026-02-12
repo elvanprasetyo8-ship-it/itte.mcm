@@ -1,0 +1,12 @@
+paths:
+  cam01:
+    source: rtsp://admin:pass@192.168.1.11:554/Streaming/Channels/102
+  cam02:
+    source: rtsp://admin:pass@192.168.1.12:554/Streaming/Channels/102
+  cam03:
+    source: rtsp://admin:pass@192.168.1.13:554/Streaming/Channels/102
+  cam04:
+    source: rtsp://admin:pass@192.168.1.14:554/Streaming/Channels/102
+  ...
+  cam30:
+    source: rtsp://admin:pass@192.168.1.40:554/Streaming/Channels/102
